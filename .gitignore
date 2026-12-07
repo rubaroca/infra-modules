@@ -1,0 +1,22 @@
+# Terraform (módulos, ejemplos y pruebas)
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+plan.txt
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

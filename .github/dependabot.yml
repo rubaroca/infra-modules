@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Acciones de terceros de los workflows reutilizables (fijadas por SHA).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
