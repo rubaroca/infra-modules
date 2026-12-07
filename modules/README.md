@@ -1,13 +1,18 @@
 # Módulos
 
-Cada módulo vive en `modules/<nombre>/` y se publica con su propio tag `<nombre>/vX.Y.Z`. El primero llega en la fase 2.
+Cada módulo vive en `modules/<nombre>/` y se publica con su propio tag `<nombre>/vX.Y.Z`.
+
+## Publicados
+
+| Módulo | Tag | Contenido |
+| --- | --- | --- |
+| [`cloudflare-zone`](cloudflare-zone/) | `cloudflare-zone/v0.1.1` | Zona, TLS y HTTPS, DNSSEC |
+| [`cloudflare-dns`](cloudflare-dns/) | `cloudflare-dns/v0.1.1` | Registros a partir de un mapa tipado |
 
 ## Previstos
 
 | Módulo | Contenido | Fase |
 | --- | --- | --- |
-| `cloudflare-zone` | Zona, TLS y HTTPS, DNSSEC | 2 |
-| `cloudflare-dns` | Registros a partir de un mapa tipado | 2 |
 | `email-baseline` | SPF, DMARC, CAA y Email Routing | 4 |
 | `cloudflare-security` | WAF, reglas personalizadas y rate limiting | 4 |
 | `azure-static-web-app` | Static Web App con dominio personalizado | 4 |
