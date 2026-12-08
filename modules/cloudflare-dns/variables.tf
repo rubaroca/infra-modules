@@ -18,19 +18,25 @@ variable "records" {
   type = map(object({
     name     = string
     type     = string
-    content  = string
+    content  = optional(string)
     ttl      = optional(number, 1)
     proxied  = optional(bool, false)
     priority = optional(number)
     comment  = optional(string)
+    # Solo para CAA: flags (0 por defecto), tag (issue, issuewild o iodef) y value.
+    caa = optional(object({
+      flags = optional(number, 0)
+      tag   = string
+      value = string
+    }))
   }))
   default = {}
 
   validation {
     condition = alltrue([
-      for r in values(var.records) : contains(["A", "AAAA", "CNAME", "MX", "TXT", "NS"], r.type)
+      for r in values(var.records) : contains(["A", "AAAA", "CNAME", "MX", "TXT", "NS", "CAA"], r.type)
     ])
-    error_message = "type debe ser A, AAAA, CNAME, MX, TXT o NS."
+    error_message = "type debe ser A, AAAA, CNAME, MX, TXT, NS o CAA."
   }
 
   validation {
@@ -45,6 +51,13 @@ variable "records" {
       for r in values(var.records) : r.type != "MX" || r.priority != null
     ])
     error_message = "Los registros MX necesitan priority."
+  }
+
+  validation {
+    condition = alltrue([
+      for r in values(var.records) : r.type == "CAA" ? (r.caa != null && contains(["issue", "issuewild", "iodef"], r.caa.tag)) : (r.caa == null && r.content != null)
+    ])
+    error_message = "Los registros CAA llevan caa (tag issue, issuewild o iodef) y los demás llevan content."
   }
 
   validation {

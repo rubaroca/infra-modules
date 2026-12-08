@@ -6,14 +6,14 @@ Cada módulo vive en `modules/<nombre>/` y se publica con su propio tag `<nombre
 
 | Módulo | Tag | Contenido |
 | --- | --- | --- |
-| [`cloudflare-zone`](cloudflare-zone/) | `cloudflare-zone/v0.1.1` | Zona, TLS y HTTPS, DNSSEC |
-| [`cloudflare-dns`](cloudflare-dns/) | `cloudflare-dns/v0.1.1` | Registros a partir de un mapa tipado |
+| [`cloudflare-zone`](cloudflare-zone/) | `cloudflare-zone/v0.1.0` | Zona, TLS y HTTPS, DNSSEC |
+| [`cloudflare-dns`](cloudflare-dns/) | `cloudflare-dns/v0.1.0` | Registros a partir de un mapa tipado |
 
 ## Previstos
 
 | Módulo | Contenido | Fase |
 | --- | --- | --- |
-| `email-baseline` | SPF, DMARC, CAA y Email Routing | 4 |
+| `email-baseline` | SPF, DMARC y Email Routing | 4 |
 | `cloudflare-security` | WAF, reglas personalizadas y rate limiting | 4 |
 | `azure-static-web-app` | Static Web App con dominio personalizado | 4 |
 
