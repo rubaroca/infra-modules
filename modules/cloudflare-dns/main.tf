@@ -5,6 +5,7 @@ resource "cloudflare_dns_record" "this" {
   name     = each.value.name
   type     = each.value.type
   content  = each.value.content
+  data     = each.value.caa
   ttl      = each.value.ttl
   proxied  = each.value.proxied
   priority = each.value.priority

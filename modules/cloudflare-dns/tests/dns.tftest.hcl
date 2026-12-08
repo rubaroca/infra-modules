@@ -86,3 +86,54 @@ run "rechaza_proxied_con_ttl_manual" {
 
   expect_failures = [var.records]
 }
+
+run "crea_caa_con_datos" {
+  command = plan
+
+  variables {
+    records = {
+      caa = { name = "@", type = "CAA", caa = { tag = "issue", value = ";" } }
+    }
+  }
+
+  assert {
+    condition     = cloudflare_dns_record.this["caa"].data.tag == "issue" && cloudflare_dns_record.this["caa"].data.value == ";" && cloudflare_dns_record.this["caa"].data.flags == 0
+    error_message = "El CAA debe llevar tag, value y flags 0."
+  }
+}
+
+run "rechaza_caa_sin_datos" {
+  command = plan
+
+  variables {
+    records = {
+      caa = { name = "@", type = "CAA", content = "0 issue \";\"" }
+    }
+  }
+
+  expect_failures = [var.records]
+}
+
+run "rechaza_registro_sin_contenido" {
+  command = plan
+
+  variables {
+    records = {
+      a = { name = "www", type = "A" }
+    }
+  }
+
+  expect_failures = [var.records]
+}
+
+run "rechaza_caa_con_tag_invalido" {
+  command = plan
+
+  variables {
+    records = {
+      caa = { name = "@", type = "CAA", caa = { tag = "otro", value = ";" } }
+    }
+  }
+
+  expect_failures = [var.records]
+}
